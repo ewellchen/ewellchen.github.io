@@ -1,54 +1,78 @@
 .research-directions {
-  margin: 2rem 0;
+  margin: 2.5rem 0;
 
-  .research-direction {
-    border-top: 1px solid var(--global-divider-color);
-    padding: 0.85rem 0;
-
-    &:last-child {
-      border-bottom: 1px solid var(--global-divider-color);
-    }
-
-    summary {
-      color: var(--global-text-color);
-      cursor: pointer;
-      font-size: 1.1rem;
-      font-weight: 600;
-      list-style-position: inside;
-
-      &:hover,
-      &:focus-visible {
-        color: var(--global-theme-color);
-      }
-    }
-
-    > p {
-      margin: 0.75rem 0 1rem;
-    }
+  .research-direction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
   }
 
-  .research-direction-links {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  .research-direction {
+    --direction-accent: #8782cf;
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem;
+    border: 1px solid var(--global-divider-color);
+    border-top: 3px solid var(--direction-accent);
+    border-radius: 0.75rem;
 
     h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+      font-weight: 650;
     }
 
     ul {
-      margin: 0;
-      padding-left: 1.2rem;
+      padding-left: 1.1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
     }
 
-    li {
-      margin-bottom: 0.35rem;
+    li + li {
+      margin-top: 0.45rem;
     }
+  }
 
-    span {
-      white-space: nowrap;
+  .research-direction-imaging {
+    --direction-accent: #3e9a99;
+  }
+
+  .research-direction-industrial {
+    --direction-accent: #ba805e;
+  }
+
+  .research-direction-more {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  @media (max-width: 767px) {
+    .research-direction-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
+  }
+}
+
+.academic-home .research-directions {
+  margin: clamp(2.5rem, 5vw, 4rem) 0;
+
+  .research-direction {
+    --direction-accent: #61809e;
+    padding: clamp(1rem, 2vw, 1.4rem);
+    background: var(--global-card-bg-color);
+
+    > p {
+      color: var(--global-text-color-light);
+      font-size: 0.93rem;
+    }
+  }
+
+  .research-direction-imaging {
+    --direction-accent: #438b83;
+  }
+
+  .research-direction-industrial {
+    --direction-accent: #a3784e;
   }
 }

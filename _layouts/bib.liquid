@@ -45,6 +45,10 @@
             alt=entry.title
           %}
         {% endif %}
+        {% assign paper_figure = site.data.publication_figures[entry.key] %}
+        {% if paper_figure %}
+          <a class="publication-figure-source" href="{{ paper_figure.source | escape }}">{{ paper_figure.label | escape }}</a>
+        {% endif %}
       {% endif %}
     </div>
   {% endif %}

@@ -1,18 +1,15 @@
 ---
 layout: about
-title: about
+title: Home
+native_name: 陈逸威
 permalink: /
-subtitle: 
+subtitle: How much can we learn from limited measurements? My group explores this question in quantum dynamics, photon-efficient imaging, and industrial process monitoring.
 
 profile:
-  align: right
   image: yiwei.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>Associate Professor</p>
-    <p>Yunnan-Malaya Institute (School of Engineering)</p>
-    <p>Yunnan University</p>
-    <p>Room 2306</p>
+  affiliation: Yunnan University
+  role: Associate Professor and Master’s Supervisor
+  office: Room 2306, Yunnan-Malaya Institute (School of Engineering)
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -20,7 +17,7 @@ social: true # includes social icons at the bottom of the page
 announcements:
   enabled: true # includes a list of news items
   scrollable: false
-  limit: 6
+  limit: 4
 
 latest_posts:
   enabled: false
@@ -28,8 +25,22 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
+<dl class="about-intro">
+  <div>
+    <dt><span aria-hidden="true">🎓</span> Background</dt>
+    <dd>Ph.D. in Control Science and Engineering, Zhejiang University, with <a href="https://person.zju.edu.cn/ypan" target="_blank" rel="noopener noreferrer">Prof. Yu Pan</a>. Former postdoctoral researcher in computational imaging at Heriot-Watt University.</dd>
+  </div>
+  <div>
+    <dt><span aria-hidden="true">🔬</span> Research</dt>
+    <dd>I combine physical models with machine learning to recover information from sparse or noisy data. My group leads projects funded by the NSFC and Yunnan Province.</dd>
+  </div>
+  <div>
+    <dt><span aria-hidden="true">🏅</span> Peer review</dt>
+    <dd>IOP Trusted Reviewer and 2025 <em>IEEE Transactions on Instrumentation and Measurement</em> Outstanding Reviewer. <a href="{{ '/cv/' | relative_url }}#cv-peer-review-service">Review service →</a></dd>
+  </div>
+</dl>
 {% raw %}
-<div class="social-links">
+<nav class="social-links" aria-label="Academic profiles">
 <a href="https://www.researchgate.net/profile/Yiwei-Chen-19" target="_blank" rel="noopener noreferrer" title="ResearchGate">
   <i class="fab fa-researchgate"></i> ResearchGate
 </a>
@@ -45,17 +56,6 @@ latest_posts:
 <a href="http://www.ymi.ynu.edu.cn/info/1033/1281.htm" target="_blank" rel="noopener noreferrer" title="Chinese faculty profile">
   <i class="fas fa-university"></i> 中文主页
 </a>
-<a href="mailto:yiweichen@ynu.edu.cn" title="Email">
-  <i class="fas fa-envelope"></i> Email
-</a>
-</div>
+
+</nav>
 {% endraw %}
-<div class="about-intro">
-  <p>I am an <strong>Associate Professor</strong> and <strong>Master's Supervisor</strong> at Yunnan University. My group develops data-efficient methods for <strong class="research-accent research-accent-quantum">quantum machine learning</strong>, <strong class="research-accent research-accent-imaging">single-photon and computational imaging</strong>, and <strong class="research-accent research-accent-industrial">industrial signal processing</strong>.</p>
-
-  <p>I received my B.Eng. (2018) and Ph.D. in Control Science and Engineering (2023) from Zhejiang University. My Ph.D. supervisor was <a class="advisor-link" href="https://person.zju.edu.cn/ypan" target="_blank" rel="noopener noreferrer">Prof. Yu Pan</a>. I then worked on computational imaging as a postdoctoral researcher at Heriot-Watt University in Edinburgh. I lead projects supported by the NSFC and Yunnan Province; my <a href="{{ '/cv/' | relative_url }}">CV</a> provides more detail.</p>
-
-  <p>My work has appeared in <strong>Phys. Rev. A</strong>, <strong>Phys. Rev. Applied</strong>, <strong>Opt. Express</strong>, <strong>Quantum Sci. Technol.</strong>, <strong>IEEE Trans. Cybern.</strong>, <strong>IEEE Trans. Instrum. Meas.</strong>, <strong>IEEE Trans. Artif. Intell.</strong>, <strong>IEEE Sensors J.</strong>, <strong>Pattern Recognit.</strong>, <strong>Neurocomputing</strong>, <strong>Eng. Appl. Artif. Intell.</strong>, and <strong>Expert Syst. Appl.</strong>, as well as ICASSP, EUSIPCO, and IFAC World Congress.</p>
-
-  <p>I have reviewed for <strong>IEEE Trans. Neural Netw. Learn. Syst.</strong>, <strong>IEEE Trans. Image Process.</strong>, <strong>IEEE Trans. Comput. Imaging</strong>, <strong>IEEE Trans. Circuits Syst. Video Technol.</strong>, <strong>IEEE Trans. Syst. Man Cybern. Syst.</strong>, <strong>IEEE Trans. Cybern.</strong>, and <strong>IEEE Trans. Instrum. Meas.</strong>, along with journals in optics, quantum science, imaging, and AI. The full journal list is in my <a href="{{ '/cv/' | relative_url }}">CV</a> and <a href="https://orcid.org/0000-0001-5739-2429" target="_blank" rel="noopener noreferrer">ORCID review record</a>. I hold the IOP Trusted Reviewer certification and received the 2025 IEEE TIM Outstanding Reviewer honor.</p>
-</div>

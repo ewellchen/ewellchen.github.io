@@ -1,13 +1,13 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
-description: Research publications grouped by direction
+title: Publications
+description: Browse journal and conference papers by research area.
 nav: true
 nav_order: 1
 ---
 <div class="publications">
-  <nav class="publication-topics" aria-label="Research directions">
+  <nav class="publication-topics academic-section-nav" aria-label="Research directions">
     {% for direction in site.data.research_directions %}
       <a href="#{{ direction.id }}">{{ direction.title }}</a>
     {% endfor %}

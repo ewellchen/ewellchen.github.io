@@ -2,10 +2,10 @@
 layout: default
 ---
 {% if site.data.cv %}
-  <div class="post">
+  <div class="post academic-page academic-cv">
     <header class="post-header">
       <h1 class="post-title">
-        {{ page.title }}
+        {{ page.heading | default: page.title }}
         {% if page.cv_pdf %}
           <a
             {% if page.cv_pdf contains '://' %}
@@ -27,11 +27,16 @@ layout: default
     </header>
 
     <article>
+      <nav class="academic-section-nav" aria-label="Curriculum vitae sections">
+        {% for entry in site.data.cv %}
+          <a href="#cv-{{ entry.title | slugify }}">{{ entry.title | escape }}</a>
+        {% endfor %}
+      </nav>
       <div class="cv">
         {% for entry in site.data.cv %}
           <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
+          <section class="card cv-section" id="cv-{{ entry.title | slugify }}">
+            <h2 class="card-title">{{ entry.title | escape }}</h2>
             <div>
               {% if entry.type == 'list' %}
                 {% include cv/list.liquid %}
@@ -47,16 +52,16 @@ layout: default
                 {{ entry.contents }}
               {% endif %}
             </div>
-          </div>
+          </section>
         {% endfor %}
       </div>
     </article>
   </div>
 {% else %}
-  <div class="post">
+  <div class="post academic-page academic-cv">
     <header class="post-header">
       <h1 class="post-title">
-        {{ page.title }}
+        {{ page.heading | default: page.title }}
         {% if page.cv_pdf %}
           <a
             {% if page.cv_pdf contains '://' %}

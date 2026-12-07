@@ -1,6 +1,6 @@
 - id: quantum
   title: Quantum Machine Learning
-  description: Quantum-inspired models, quantum-state analysis, and efficient machine learning methods.
+  description: Quantum-state dynamics, error control in state transfer, and quantum-inspired multimodal learning.
   papers:
     - key: chen2026hamiltonian
       title: Hamiltonian-induced error-channel control for quantum state transfer
@@ -16,7 +16,7 @@
       year: 2023
 - id: imaging
   title: Single-Photon & Computational Imaging
-  description: Photon-efficient 3D sensing, image reconstruction, MRI, and cross-modal image analysis.
+  description: Physics-guided reconstruction from sparse photon measurements and undersampled MRI data.
   papers:
     - key: yin2026repair
       title: Agentic planning for image restoration
@@ -38,7 +38,7 @@
       year: 2022
 - id: industrial
   title: Industrial Signal Processing
-  description: Data-driven monitoring, diagnosis, prediction, and control for industrial processes.
+  description: Combining signals, spectra, and images for oscillation diagnosis and soft sensing.
   papers:
     - key: lang2026visual
       title: Visual-frequency fusion for industrial oscillation monitoring

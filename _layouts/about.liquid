@@ -1,61 +1,55 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+<div class="post academic-home">
+  <header class="home-hero">
+    <div class="home-hero-copy">
+      <p class="home-affiliation">{{ page.profile.affiliation | escape }}</p>
+      <h1 class="post-title">
+        {{ site.first_name }} {{ site.last_name }}
+        {% if page.native_name %}
+          <span class="home-native-name" lang="zh">{{ page.native_name | escape }}</span>
+        {% endif %}
+      </h1>
+      <p class="home-role">{{ page.profile.role | escape }}</p>
+      <p class="home-lead">{{ page.subtitle | escape }}</p>
+      <nav class="home-actions" aria-label="Academic profile">
+        <a class="home-action-primary" href="{{ '/publications/' | relative_url }}">Publications</a>
+        <a href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </nav>
+    </div>
+    {% if page.profile.image %}
+      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+      {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes="(max-width: 575px) 100vw, (max-width: 1040px) 34vw, 350px" alt=site.title cache_bust=true %}
+    {% endif %}
   </header>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+    {% include research_directions.liquid %}
 
-    <div class="clearfix">{{ content }}</div>
+    <section class="home-biography" aria-labelledby="home-biography-heading">
+      <h2 id="home-biography-heading">About</h2>
+      {{ content }}
+      {% if page.profile.office %}
+        <p class="home-office"><strong>Office</strong> · {{ page.profile.office | escape }}</p>
+      {% endif %}
+    </section>
 
     <section class="team-invitation" aria-labelledby="team-invitation-heading">
       <div>
-        <h2 id="team-invitation-heading">Join the team</h2>
-        <p><strong>Students and collaborators are welcome.</strong> We warmly invite you to contact us about research collaborations in quantum machine learning, computational imaging, and industrial signal processing. Building on these strengths, we plan to combine large language models with domain knowledge to develop domain-specific foundation models for scientific and industrial applications.</p>
-        <p>Our team works closely with research groups at Zhejiang University, the National University of Singapore, the University of Edinburgh, and the University of Technology Sydney.</p>
+        <h2 id="team-invitation-heading">Students and collaborators</h2>
+        <p>I welcome prospective graduate students and collaborators. Send me a research question you are excited about and tell me what drew you to it.</p>
       </div>
-      <a class="team-invitation-contact" href="mailto:yiweichen@ynu.edu.cn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in touch</a>
+      <a class="team-invitation-contact" href="mailto:{{ site.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in touch</a>
     </section>
-
-    {% include research_directions.liquid %}
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
+      <div class="home-section-heading">
+        <h2>Recent news</h2>
+        <a href="{{ '/news/' | relative_url }}">All updates</a>
+      </div>
       {% include news.liquid limit=true %}
     {% endif %}
 
@@ -69,9 +63,10 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
+      <div class="home-section-heading">
+        <h2>Selected publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications</a>
+      </div>
       {% include selected_papers.liquid %}
     {% endif %}
 
