@@ -3,22 +3,29 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
-    id: "nav-about",
-    title: "about",
+    id: "nav-home",
+    title: "Home",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
   },{id: "nav-publications",
-          title: "publications",
-          description: "Research publications grouped by direction",
+          title: "Publications",
+          description: "Browse journal and conference papers by research area.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
+        },{id: "nav-news",
+          title: "News",
+          description: "Recent papers, research updates, and academic milestones.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
         },{id: "nav-cv",
-          title: "cv",
-          description: "Academic curriculum vitae of Yiwei Chen",
+          title: "CV",
+          description: "Appointments, education, research projects, awards, and academic service.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
